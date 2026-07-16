@@ -1,0 +1,37 @@
+body{
+
+    background:#f4f7fc;
+
+    font-family:Arial, Helvetica, sans-serif;
+
+}
+
+.container{
+
+    max-width:700px;
+
+    margin-top:50px;
+
+}
+
+.card{
+
+    padding:30px;
+
+    border-radius:15px;
+
+}
+
+h2{
+
+    font-weight:bold;
+
+}
+
+button{
+
+    height:50px;
+
+    font-size:18px;
+
+}
