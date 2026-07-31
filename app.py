@@ -1,90 +1,119 @@
 from flask import Flask, render_template, request
-import joblib
-import pandas as pd
+from agent.prediction_tool import predict_placement
+from agent.career_mentor import career_guidance
 
-# Create Flask app
 app = Flask(__name__)
 
-# Load the trained ML model
-model = joblib.load("model.pkl")
+SECTION_ORDER = [
+    "Recommended Career",
+    "Reason",
+    "Skill Gaps",
+    "Learning Roadmap",
+    "Project Ideas",
+    "Recommended Certifications",
+    "Interview Preparation",
+]
+
+SECTION_ICONS = {
+    "Recommended Career": "bi bi-person-workspace",
+    "Reason": "bi bi-lightbulb",
+    "Skill Gaps": "bi bi-tools",
+    "Learning Roadmap": "bi bi-map",
+    "Project Ideas": "bi bi-journal-code",
+    "Recommended Certifications": "bi bi-award",
+    "Interview Preparation": "bi bi-chat-square-text",
+}
 
 
-# Home Page
+def parse_analysis_sections(analysis_text):
+    sections = {title: [] for title in SECTION_ORDER}
+    current_heading = None
+
+    for raw_line in analysis_text.splitlines():
+        line = raw_line.strip()
+        if not line:
+            continue
+
+        heading_match = None
+        for title in SECTION_ORDER:
+            if line.lower() == f"## {title.lower()}:" or line.lower() == f"{title.lower()}:":
+                heading_match = title
+                break
+
+        if heading_match:
+            current_heading = heading_match
+            continue
+
+        if current_heading:
+            cleaned = line.lstrip("•- ").strip()
+            if cleaned:
+                if cleaned.startswith("##"):
+                    continue
+                cleaned = cleaned.lstrip("*- ").strip()
+                if cleaned:
+                    sections[current_heading].append(cleaned)
+
+    return [(title, sections[title]) for title in SECTION_ORDER if sections[title]]
+
 @app.route("/")
 def home():
     return render_template("index.html")
 
-
-# Prediction Route
 @app.route("/predict", methods=["POST"])
 def predict():
 
-    # Get values from the form
-    cgpa = float(request.form["cgpa"])
-    communication = float(request.form["communication"])
-    coding = float(request.form["coding"])
-    projects = int(request.form["projects"])
-    internships = int(request.form["internships"])
-    certifications = int(request.form["certifications"])
-    attendance = float(request.form["attendance"])
-    backlogs = int(request.form["backlogs"])
+    student_data = {
+        "cgpa": float(request.form["cgpa"]),
+        "communication": float(request.form["communication"]),
+        "coding": float(request.form["coding"]),
+        "projects": int(request.form["projects"]),
+        "internships": int(request.form["internships"]),
+        "certifications": int(request.form["certifications"]),
+        "attendance": float(request.form["attendance"]),
+        "backlogs": int(request.form["backlogs"])
+    }
 
-    # Validation
-    if not (0 <= cgpa <= 10):
+    if not (0 <= student_data["cgpa"] <= 10):
         return "Invalid CGPA"
 
-    if not (1 <= communication <= 10):
+    if not (1 <= student_data["communication"] <= 10):
         return "Invalid Communication Skills"
 
-    if not (1 <= coding <= 10):
+    if not (1 <= student_data["coding"] <= 10):
         return "Invalid Coding Skills"
 
-    if not (0 <= attendance <= 100):
+    if not (0 <= student_data["attendance"] <= 100):
         return "Invalid Attendance"
 
-    if projects < 0:
+    if student_data["projects"] < 0:
         return "Projects cannot be negative"
 
-    if internships < 0:
+    if student_data["internships"] < 0:
         return "Internships cannot be negative"
 
-    if certifications < 0:
+    if student_data["certifications"] < 0:
         return "Certifications cannot be negative"
 
-    if backlogs < 0:
+    if student_data["backlogs"] < 0:
         return "Backlogs cannot be negative"
-    
-    # Create a DataFrame with the same feature names used during training
-    features = pd.DataFrame({
-        "CGPA": [cgpa],
-        "Communication_Skills": [communication],
-        "Coding_Skills": [coding],
-        "Projects": [projects],
-        "Internships": [internships],
-        "Certifications": [certifications],
-        "Attendance": [attendance],
-        "Backlogs": [backlogs]
-    })
 
-    # Make prediction
-    prediction = model.predict(features)[0]
-    # Predict placement
-    probability = model.predict_proba(features)
-
-    placement_probability = probability[0][1] * 100
-      
-    if prediction == 1:
-        result = "🎉 Likely to be Placed"
-    else:
-        result = "❌ Not Likely to be Placed"
+    result, percentage = predict_placement(student_data)
+    analysis = career_guidance(
+        student_data,
+        result,
+        percentage
+    )
+    analysis_sections = parse_analysis_sections(analysis)
 
     return render_template(
-        "index.html",
+        "result.html",
         prediction=result,
-        percentage=round(placement_probability, 2)
+        percentage=percentage,
+        analysis=analysis,
+        analysis_sections=analysis_sections,
+        section_icons=SECTION_ICONS,
+        student_data=type("StudentData", (), student_data)()
     )
 
-
-# Run Flask App
 if __name__ == "__main__":
     app.run(debug=True)

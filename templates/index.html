@@ -1,102 +1,318 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Student Placement Prediction</title>
+    <title>PlacementPro AI</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<script>
-document.querySelectorAll("input[type=number]").forEach(function(input) {
-    input.addEventListener("wheel", function(e) {
-        e.target.blur();
-    });
-});
-</script>
+
 <body>
 
-<div class="container">
+<div class="bg-blur blur1"></div>
+<div class="bg-blur blur2"></div>
 
-    <div class="card shadow-lg">
+<nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
 
-        <h2 class="text-center mb-4">
-            Student Placement Prediction
-        </h2>
+        <a class="navbar-brand fw-bold fs-3 text-primary" href="#">
+            <i class="bi bi-cpu-fill"></i>
+            PlacementPro AI
+        </a>
 
-        <form action="/predict" method="POST">
+        <button class="btn btn-light shadow-sm" id="themeToggle">
+            <i class="bi bi-moon-stars-fill"></i>
+        </button>
 
-            <div class="mb-3">
-                <label>CGPA</label>
-                <input type="number" step="0.01" name="cgpa" min="0" max="10" class="form-control" required>
-            </div>
+    </div>
+</nav>
 
-            <div class="mb-3">
-                <label>Communication Skills (1-10)</label>
-                <input type="number" name="communication" min="1" max="10" class="form-control" required>
-            </div>
+<div class="container pb-5">
 
-            <div class="mb-3">
-                <label>Coding Skills (1-10)</label>
-                <input type="number" name="coding" min="1" max="10" class="form-control" required>
-            </div>
+    <!-- HERO -->
 
-            <div class="mb-3">
-                <label>Projects</label>
-                <input type="number" name="projects" min="0" max="10" class="form-control" required>
-            </div>
+    <div class="hero-section text-center">
 
-            <div class="mb-3">
-                <label>Internships</label>
-                <input type="number" name="internships" min="0" max="5" class="form-control" required>
-            </div>
+        <span class="hero-badge">
+            AI Powered Career Mentor
+        </span>
 
-            <div class="mb-3">
-                <label>Certifications</label>
-                <input type="number" name="certifications" min="0" max="20" class="form-control" required>
-            </div>
+        <h1 class="hero-title mt-4">
+            Predict Your Placement.
+            <br>
+            Build Your Career.
+        </h1>
 
-            <div class="mb-3">
-                <label>Attendance (%)</label>
-                <input type="number" name="attendance" min="0" max="100" class="form-control" required>
-            </div>
+        <p class="hero-subtitle mt-3">
+
+            PlacementPro AI analyzes your academic profile,
+            predicts placement probability and generates a
+            personalized roadmap to help you become industry ready.
+
+        </p>
+
+    </div>
+
+    <!-- MAIN CARD -->
+
+    <div class="glass-card mt-5">
+
+        <div class="card-body p-5">
 
             <div class="mb-4">
-                <label>Backlogs</label>
-                <input type="number" name="backlogs" min="0" max="20" class="form-control" required>
+
+                <div>
+
+                    <h2 class="fw-bold mb-1">
+                        Student Profile
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Complete your profile to generate an AI-powered placement report.
+                    </p>
+
+                </div>
+
             </div>
 
-            <button class="btn btn-primary w-100">
-                Predict Placement
-            </button>
+            <div class="progress progress-custom mb-5">
+
+                <div class="progress-bar progress-bar-striped progress-bar-animated"
+                    style="width:33%">
+                </div>
+
+            </div>
+
+            <form action="/predict" method="POST">
+
+                <div class="section-title mb-4">
+
+                    <i class="bi bi-mortarboard-fill"></i>
+
+                    <span>
+                        Academic Details
+                    </span>
+
+                </div>
+
+                <div class="row g-4">
+      <div class="col-md-6">
+    <label class="form-label">CGPA</label>
+    <input type="number" class="form-control modern-input"
+           name="cgpa" step="0.01" min="0" max="10"
+           placeholder="Enter CGPA" required>
+</div>
+
+<div class="col-md-6">
+    <label class="form-label">Communication Skills</label>
+    <input type="number" class="form-control modern-input"
+           name="communication" min="1" max="10"
+           placeholder="1 - 10" required>
+</div>
+
+<div class="col-md-6">
+    <label class="form-label">Coding Skills</label>
+    <input type="number" class="form-control modern-input"
+           name="coding" min="1" max="10"
+           placeholder="1 - 10" required>
+</div>
+
+<div class="col-md-6">
+    <label class="form-label">Projects</label>
+    <input type="number" class="form-control modern-input"
+           name="projects"
+           placeholder="Number of Projects"
+           min="0"
+           required>
+</div>
+
+<div class="col-md-6">
+    <label class="form-label">Internships</label>
+    <input type="number" class="form-control modern-input"
+           name="internships"
+           placeholder="Number of Internships"
+           min="0"
+           required>
+</div>
+
+<div class="col-md-6">
+    <label class="form-label">Certifications</label>
+    <input type="number" class="form-control modern-input"
+           name="certifications"
+           placeholder="Number of Certifications"
+           min="0"
+           required>
+</div>
+
+<div class="col-md-6">
+    <label class="form-label">Attendance (%)</label>
+    <input type="number" class="form-control modern-input"
+           name="attendance"
+           placeholder="0 - 100"
+           min="0"
+           max="100"
+           required>
+</div>
+
+<div class="col-md-6">
+    <label class="form-label">Backlogs</label>
+    <input type="number" class="form-control modern-input"
+           name="backlogs"
+           placeholder="Number of Backlogs"
+           min="0"
+           max="20"
+           required>
+</div>
+
+</div>
+
+<hr class="section-divider">
+
+<div class="section-title mb-4">
+    <i class="bi bi-code-slash"></i>
+    <span>Technical Profile</span>
+</div>
+
+<div class="mb-4">
+
+    <label class="form-label fw-semibold">
+        Technical Skills
+    </label>
+
+    <div id="skills-container" class="tag-container modern-tags">
+
+        <input
+            type="text"
+            id="skillInput"
+            placeholder="Type skills like Python, SQL, Machine Learning..."
+            autocomplete="off">
+
+    </div>
+
+    <div id="skillSuggestions"
+         class="suggestions mt-2">
+    </div>
+
+</div>
+
+<div class="mb-4">
+
+    <label class="form-label fw-semibold">
+        Career Interests
+    </label>
+
+    <div id="interests-container"
+         class="tag-container modern-tags">
+
+        <input
+            type="text"
+            id="interestInput"
+            placeholder="AI, Data Science, Web Development..."
+            autocomplete="off">
+
+    </div>
+
+    <div id="interestSuggestions"
+         class="suggestions mt-2">
+    </div>
+
+</div>
+
+<div class="text-center mt-5">
+
+<button class="btn generate-btn px-5 py-3"
+        type="submit">
+
+<i class="bi bi-stars"></i>
+
+Generate AI Career Report
+
+</button>
+
+</div>
+
+</form>
 {% if prediction %}
 
-<div class="alert alert-info mt-4 text-center">
+<hr class="section-divider">
 
-    <h3>{{ prediction }}</h3>
+<div class="results-shell">
 
-    <hr>
+    <div class="result-hero-card">
+        <div>
+            <div class="result-eyebrow">AI Career Snapshot</div>
+            <h3 class="result-hero-title">Placement Outlook: {{ percentage }}%</h3>
+            <p class="result-hero-text">{{ prediction }}</p>
+        </div>
+        <div class="result-badge">Tailored for you</div>
+    </div>
 
-    <h4>
-        Placement Probability
-    </h4>
-
-    <h1 class="text-primary">
-       {{ percentage }}%
-    </h1>
+    <div class="results-grid">
+        {% for title, bullets in analysis_sections %}
+            <article class="result-card">
+                <div class="result-card__icon">
+                    <i class="{{ section_icons[title] }}"></i>
+                </div>
+                <div class="result-card__body">
+                    <h4>{{ title }}</h4>
+                    <ul>
+                        {% for item in bullets %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
 
 </div>
 
 {% endif %}
+<script>
 
-        </form>
+const themeToggle=document.getElementById("themeToggle");
 
-    </div>
+themeToggle.addEventListener("click",()=>{
 
-</div>
+document.body.classList.toggle("dark-mode");
+
+const icon=themeToggle.querySelector("i");
+
+if(document.body.classList.contains("dark-mode")){
+
+icon.className="bi bi-sun-fill";
+
+localStorage.setItem("theme","dark");
+
+}else{
+
+icon.className="bi bi-moon-stars-fill";
+
+localStorage.setItem("theme","light");
+
+}
+
+});
+
+if(localStorage.getItem("theme")==="dark"){
+
+document.body.classList.add("dark-mode");
+
+themeToggle.querySelector("i").className="bi bi-sun-fill";
+
+}
+
+</script>
+
+<script src="{{ url_for('static', filename='js/tagInput.js') }}"></script>
 
 </body>
 </html>

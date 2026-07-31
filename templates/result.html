@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacementPro AI | Results</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="bg-blur blur1"></div>
+<div class="bg-blur blur2"></div>
+
+<nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3 text-primary" href="{{ url_for('home') }}">
+            <i class="bi bi-cpu-fill"></i>
+            PlacementPro AI
+        </a>
+        <a class="btn btn-outline-primary" href="{{ url_for('home') }}">
+            <i class="bi bi-arrow-left"></i> Back
+        </a>
+    </div>
+</nav>
+
+<div class="container pb-5">
+    <div class="result-page-shell">
+        <section class="glass-card result-summary-card">
+            <div class="d-flex flex-column flex-lg-row justify-content-between gap-3">
+                <div>
+                    <div class="result-eyebrow">Your Placement Report</div>
+                    <h1 class="hero-title result-page-title">Placement Outlook: {{ percentage }}%</h1>
+                    <p class="result-hero-text">{{ prediction }}</p>
+                </div>
+            </div>
+
+            <div class="section-title mt-4 mb-3">
+                <i class="bi bi-stars"></i>
+                <span>Career Guidance Cards</span>
+            </div>
+
+            <div class="profile-summary-grid mt-4">
+                <div class="profile-summary-card">
+                    <h4>Your Details</h4>
+                    <ul>
+                        <li><strong>CGPA:</strong> {{ student_data.cgpa }}</li>
+                        <li><strong>Communication:</strong> {{ student_data.communication }}</li>
+                        <li><strong>Coding:</strong> {{ student_data.coding }}</li>
+                        <li><strong>Projects:</strong> {{ student_data.projects }}</li>
+                    </ul>
+                </div>
+                <div class="profile-summary-card">
+                    <h4>Academic Snapshot</h4>
+                    <ul>
+                        <li><strong>Internships:</strong> {{ student_data.internships }}</li>
+                        <li><strong>Certifications:</strong> {{ student_data.certifications }}</li>
+                        <li><strong>Attendance:</strong> {{ student_data.attendance }}%</li>
+                        <li><strong>Backlogs:</strong> {{ student_data.backlogs }}</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-grid mt-4">
+            {% for title, bullets in analysis_sections %}
+                <article class="result-card">
+                    <div class="result-card__icon">
+                        <i class="{{ section_icons[title] }}"></i>
+                    </div>
+                    <div class="result-card__body">
+                        <h4>{{ title }}</h4>
+                        <ul>
+                            {% for item in bullets %}
+                                <li>{{ item }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </article>
+            {% endfor %}
+        </section>
+    </div>
+</div>
+
+<script>
+const themeToggle=document.getElementById("themeToggle");
+if (themeToggle) {
+    themeToggle.addEventListener("click",()=>{
+        document.body.classList.toggle("dark-mode");
+        const icon=themeToggle.querySelector("i");
+        if(document.body.classList.contains("dark-mode")){
+            icon.className="bi bi-sun-fill";
+            localStorage.setItem("theme","dark");
+        } else {
+            icon.className="bi bi-moon-stars-fill";
+            localStorage.setItem("theme","light");
+        }
+    });
+    if(localStorage.getItem("theme")==="dark"){
+        document.body.classList.add("dark-mode");
+        themeToggle.querySelector("i").className="bi bi-sun-fill";
+    }
+}
+</script>
+</body>
+</html>

@@ -1,19 +1,37 @@
-# Virtual Environment
+# Environment variables
+.env
+
+# Python virtual environments
 venv/
+.venv/
+env/
 
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 
-# VS Code settings
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# IDE files
 .vscode/
+.idea/
 
 # OS files
 .DS_Store
 Thumbs.db
 
-# Environment variables
-.env
+# Logs
+*.log
 
-# Jupyter checkpoints
+# Jupyter
 .ipynb_checkpoints/
+
+# pytest
+.pytest_cache/
+
+# mypy
+.mypy_cache/
