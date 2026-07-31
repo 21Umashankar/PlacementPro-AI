@@ -92,13 +92,16 @@ The platform generates a comprehensive AI-powered career report including:
 ## 📸 Project Screenshots
 
 ### 🏠 Home Page
-> *(Add Homepage Screenshot)*
+> <img width="1597" height="757" alt="image" src="https://github.com/user-attachments/assets/6f49e4b7-1c7f-4348-8044-39059a61e43f" />
+
 
 ### 📊 Placement Prediction
-> *(Add Prediction Screenshot)*
+> <img width="1377" height="587" alt="image" src="https://github.com/user-attachments/assets/bff134d4-55a6-4119-8252-4cb18fd4344e" />
+
 
 ### 🤖 AI Career Report
-> *(Add AI Report Screenshot)*
+> <img width="1382" height="980" alt="image" src="https://github.com/user-attachments/assets/9bfa4c07-26fd-49db-8b94-50ad675ee1a8" />
+
 
 ---
 
