@@ -59,10 +59,7 @@ Rules:
         messages=[
             {"role":"system","content":"You are an expert AI Career Mentor."},
             {"role":"user","content":prompt}
-        ],
-        temperature=0.7,
-        max_tokens=4096,
-        reasoning_effort="low",
+        ]
     )
 
     return response.choices[0].message.content
