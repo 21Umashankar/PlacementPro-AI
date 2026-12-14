@@ -34,9 +34,12 @@ def parse_analysis_sections(analysis_text):
         if not line:
             continue
 
+        # Normalize markdown headings (#), bold (**), and trailing colon (:)
+        normalized = line.lstrip("#").strip().strip("*").strip().rstrip(":").strip().lower()
+
         heading_match = None
         for title in SECTION_ORDER:
-            if line.lower() == f"## {title.lower()}:" or line.lower() == f"{title.lower()}:":
+            if normalized == title.lower():
                 heading_match = title
                 break
 
@@ -45,13 +48,9 @@ def parse_analysis_sections(analysis_text):
             continue
 
         if current_heading:
-            cleaned = line.lstrip("•- ").strip()
+            cleaned = line.lstrip("•-* ").strip()
             if cleaned:
-                if cleaned.startswith("##"):
-                    continue
-                cleaned = cleaned.lstrip("*- ").strip()
-                if cleaned:
-                    sections[current_heading].append(cleaned)
+                sections[current_heading].append(cleaned)
 
     return [(title, sections[title]) for title in SECTION_ORDER if sections[title]]
 
